@@ -1,0 +1,87 @@
+ <!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <title>Academia Maromba</title>
+        <style>
+            body {
+                font-family: Arial;
+                background-color: #f0f0f0;
+                text-align: center;
+            }
+            .box {
+                background: white;
+                width: 350px;
+                margin: 50px auto;
+                padding: 20px;
+                border-radius: 10px;
+                box-shadow: 0px 0px 10px gray;
+            }
+            input {
+                width: 90%;
+                padding: 8px;
+                margin: 6px;
+            }
+            button {
+                padding: 10px;
+                margin: 5px;
+                cursor: pointer;
+            }
+            #resultado {
+                margin-top: 15px;
+                text-align: left;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="box">
+            <h2>Cadastro de Aluno</h2>
+            <form id="formAluno" action="/SistemaAcademiaWeb/ControleAluno" method="GET">
+                <input type="text" name="txtnome" placeholder="Nome"><br>
+                <input type="text" name="txtcpf" placeholder="CPF"><br>
+                <input type="text" name="txtemail" placeholder="Email"><br>
+                <input type="text" name="txttelefone" placeholder="Telefone"><br>
+                <input type="text" name="txtidade" placeholder="Idade"><br>
+                <input type="number" step="0.01" name="txtpeso" placeholder="Peso"><br>
+                <input type="number" step="0.01" name="txtaltura" placeholder="Altura"><br>
+                <input type="text" name="txtobjetivo" placeholder="Objetivo"><br><!-- comment -->
+                <input type="text" name="txtmatricula" placeholder="Matricula"><br>
+                <input type="text" name="txtplano" placeholder="Plano"><br>
+
+
+                <div>
+                    <input type="submit" name="op" value="CADASTRAR">
+                    <input type="submit" name="op" value="CONSULTAR TODOS">  
+                </div>
+            </form>
+            <div id="resultado"></div>
+        </div>
+        <script>
+
+            function enviar(operacao) {
+                let form = document.getElementById("formAluno");
+                let dados = new FormData(form);
+                dados.append("op", operacao);
+                fetch("/ControleAluno", {
+                    method: "POST",
+                    body: dados
+                })
+                        .then(res => res.text())
+                        .then(resposta => {
+                            document.getElementById("resultado").innerHTML = resposta;
+                        })
+                        .catch(erro => {
+                            document.getElementById("resultado").innerHTML = "Erro: " + erro;
+                        });
+                    }
+                    
+                    </script>
+
+            </body>
+            </html>
+            
+
